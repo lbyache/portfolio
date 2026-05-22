@@ -1,0 +1,89 @@
+---
+interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  link?: string;
+  featured?: boolean;
+}
+
+const projects: Project[] = [
+  {
+    title: 'Legali',
+    description: 'Proyecto enfocado en legaltech y automatización de procesos legales. Digitalización, automatización e innovación en la organización de información jurídica.',
+    tags: ['LegalTech', 'Automatización', 'Innovación'],
+    featured: true
+  },
+  {
+    title: 'Farmacia Colón',
+    description: 'Sistema web para farmacia enfocado en digitalización y experiencia de usuario. Gestión de inventario, ventas y atención al cliente.',
+    tags: ['Web', 'E-commerce', 'UX'],
+    featured: true
+  },
+  {
+    title: 'App de Turnos',
+    description: 'Aplicación mobile para gestión de reservas y turnos. Sistema de notificaciones, calendario y gestión de disponibilidad.',
+    tags: ['Mobile', 'Gestión', 'UX'],
+    featured: true
+  },
+  {
+    title: 'Automatizaciones con n8n',
+    description: 'Flujos de automatización para integración de sistemas y procesos repetitivos usando n8n y APIs REST.',
+    tags: ['Automatización', 'n8n', 'APIs']
+  },
+  {
+    title: 'APIs REST Experimentales',
+    description: 'Desarrollo de APIs con .NET y Node.js para práctica de arquitectura, autenticación y documentación.',
+    tags: ['.NET', 'Node.js', 'APIs']
+  },
+  {
+    title: 'Experimentos IA',
+    description: 'Exploración de aplicaciones de inteligencia artificial aplicada a procesos de negocio y automatización.',
+    tags: ['IA', 'Experimentación']
+  }
+];
+---
+
+<section id="projects" style="padding: var(--spacing-section) 0; border-top: 1px solid var(--color-outline);">
+  <div class="container">
+    <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+      Proyectos
+    </p>
+    <h2 class="h1" style="margin-bottom: 3rem;">
+      Trabajo seleccionado
+    </h2>
+    
+    <div style="display: flex; flex-direction: column;">
+      {projects.map((project, index) => (
+        <article class="project-card" style="padding: 2.5rem 0; border-bottom: 1px solid var(--color-outline); {index === 0 ? 'border-top: 1px solid var(--color-outline);' : ''}">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <h3 class="h3">
+              {project.link ? (
+                <a href={project.link} style="transition: opacity var(--transition-fast);">{project.title}</a>
+              ) : (
+                project.title
+              )}
+            </h3>
+            {project.featured && (
+              <span class="tag tag--yellow">Destacado</span>
+            )}
+          </div>
+          <p class="body-md" style="color: var(--color-on-surface-variant); max-width: 640px; line-height: 1.7; margin-bottom: 1.25rem;">
+            {project.description}
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            {project.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .project-card:hover h3 a {
+    opacity: 0.65;
+  }
+</style>

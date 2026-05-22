@@ -1,0 +1,81 @@
+---
+const languages = [
+  { name: 'C#', level: 'Avanzado' },
+  { name: '.NET', level: 'Avanzado' },
+  { name: 'SQL', level: 'Intermedio' },
+  { name: 'JavaScript', level: 'Intermedio' },
+  { name: 'HTML', level: 'Avanzado' },
+  { name: 'CSS', level: 'Avanzado' },
+  { name: 'Bootstrap', level: 'Intermedio' },
+  { name: 'Laravel', level: 'Básico' },
+  { name: 'Node.js', level: 'Básico' },
+];
+
+const tools = [
+  'Git',
+  'GitHub',
+  'Postman',
+  'Power Automate',
+  'n8n',
+  'Figma'
+];
+
+const concepts = [
+  'APIs REST',
+  'Scrum',
+  'Metodologías ágiles',
+  'Automatización de procesos',
+  'Análisis funcional'
+];
+---
+
+<section id="stack" style="padding: var(--spacing-section) 0; border-top: 1px solid var(--color-outline);">
+  <div class="container">
+    <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+      Stack tecnológico
+    </p>
+    <h2 class="h1" style="margin-bottom: 3rem;">
+      Herramientas y conocimientos
+    </h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4rem;">
+      <div>
+        <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em;">
+          Lenguajes & Frameworks
+        </p>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+          {languages.map((lang) => (
+            <li style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-outline);">
+              <span class="body-md" style="font-weight: 500;">{lang.name}</span>
+              <span class="mono body-sm" style="color: var(--color-on-surface-variant);">{lang.level}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <div>
+        <div style="margin-bottom: 3rem;">
+          <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em;">
+            Herramientas
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            {tools.map((tool) => (
+              <span class="tag">{tool}</span>
+            ))}
+          </div>
+        </div>
+        
+        <div>
+          <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em;">
+            Conceptos
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            {concepts.map((concept) => (
+              <span class="tag tag--yellow">{concept}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

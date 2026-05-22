@@ -1,0 +1,51 @@
+---
+const principles = [
+  {
+    title: 'Tecnología útil',
+    description: 'No se trata de usar la tecnología más nueva, sino la que resuelve el problema correcto.'
+  },
+  {
+    title: 'Resolver problemas reales',
+    description: 'El valor está en entender la necesidad antes de escribir una sola línea de código.'
+  },
+  {
+    title: 'Automatización inteligente',
+    description: 'Eliminar lo repetitivo para liberar tiempo en lo que realmente requiere pensamiento humano.'
+  },
+  {
+    title: 'Aprendizaje continuo',
+    description: 'La tecnología cambia rápido. La capacidad de aprender, también.'
+  },
+  {
+    title: 'Sistemas pensados para personas',
+    description: 'Detrás de cada proceso hay alguien que lo usa. La empatía técnica es fundamental.'
+  }
+];
+---
+
+<section id="philosophy" style="padding: var(--spacing-section) 0; border-top: 1px solid var(--color-outline); background-color: var(--color-surface);">
+  <div class="container">
+    <div class="reading-column">
+      <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+        Filosofía
+      </p>
+      <h2 class="h1" style="margin-bottom: 1rem;">
+        What drives me
+      </h2>
+      <p class="body-lg" style="color: var(--color-on-surface-variant); margin-bottom: 3rem; line-height: 1.7;">
+        Creo en la tecnología como herramienta para hacer las cosas más simples, no más complejas.
+      </p>
+    </div>
+    
+    <div style="margin-top: 2rem;">
+      {principles.map((principle, index) => (
+        <div style="padding: 2rem 0; border-bottom: 1px solid var(--color-outline); {index === 0 ? 'border-top: 1px solid var(--color-outline);' : ''}">
+          <h3 class="h3" style="margin-bottom: 0.5rem;">{principle.title}</h3>
+          <p class="body-md" style="color: var(--color-on-surface-variant); max-width: 560px; line-height: 1.7;">
+            {principle.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

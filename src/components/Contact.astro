@@ -1,0 +1,41 @@
+---
+const email = 'lbyachelini@gmail.com';
+---
+
+<section id="contact" style="padding: var(--spacing-section) 0; border-top: 1px solid var(--color-outline);">
+  <div class="container">
+    <div class="reading-column">
+      <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+        Contacto
+      </p>
+      <h2 class="display-lg" style="margin-bottom: 2rem;">
+        Construyamos algo útil.
+      </h2>
+      <p class="body-lg" style="color: var(--color-on-surface-variant); margin-bottom: 3rem; line-height: 1.7;">
+        Estoy abierta a oportunidades, colaboraciones y conversaciones sobre tecnología, automatización y desarrollo de software.
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem;">
+        <a href={`mailto:${email}`} class="body-lg" style="font-weight: 500; color: var(--color-accent-lilac-dark); transition: opacity var(--transition-fast);">
+          {email}
+        </a>
+        <a href="https://www.linkedin.com/in/lauyache/" target="_blank" rel="noopener noreferrer" class="body-lg" style="color: var(--color-accent-lilac-dark); transition: opacity var(--transition-fast);">
+          linkedin.com/in/lauyache
+        </a>
+        <a href="https://github.com/LauYache" target="_blank" rel="noopener noreferrer" class="body-lg" style="color: var(--color-accent-lilac-dark); transition: opacity var(--transition-fast);">
+          github.com/LauYache
+        </a>
+      </div>
+      
+      <a href="/cv-laura-yachelini.pdf" download class="btn btn--primary">
+        Descargar CV
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact a:hover {
+    opacity: 0.65;
+  }
+</style>

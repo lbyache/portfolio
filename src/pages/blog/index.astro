@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Post {
+  id: string;
+  title: string;
+  description: string;
+  publishDate: string;
+  tags: string[];
+}
+
+const posts: Post[] = [
+  {
+    id: 'automatizacion-inteligente',
+    title: 'Automatización inteligente: cuando menos es más',
+    description: 'Reflexiones sobre cómo identificar qué procesos vale la pena automatizar y cuáles es mejor dejar como están.',
+    publishDate: '2025-01-15',
+    tags: ['Automatización', 'Pensamiento']
+  },
+  {
+    id: 'de-derecho-a-tecnologia',
+    title: 'De Derecho a Tecnología: por qué el cambio tiene sentido',
+    description: 'Cómo mi formación en derecho me dio herramientas analíticas que uso todos los días en desarrollo de software.',
+    publishDate: '2025-01-08',
+    tags: ['Carrera', 'Reflexión']
+  },
+  {
+    id: 'primeros-pasos-dotnet',
+    title: 'Primeros pasos con .NET: lo que nadie te dice',
+    description: 'Lecciones aprendidas desarrollando aplicaciones empresariales con C# y .NET en un entorno corporativo real.',
+    publishDate: '2024-12-20',
+    tags: ['.NET', 'Aprendizaje']
+  }
+];
+---
+
+<BaseLayout title="Blog — Laura Yachelini" description="Artículos sobre tecnología, automatización, desarrollo y pensamiento analítico.">
+  <section style="padding: var(--spacing-section) 0;">
+    <div class="container">
+      <div class="reading-column">
+        <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+          Blog
+        </p>
+        <h1 class="display-lg" style="margin-bottom: 3rem;">
+          Escritos
+        </h1>
+        
+        <div style="display: flex; flex-direction: column;">
+          {posts.map((post, index) => (
+            <a href={`/blog/${post.id}`} class="article-card" style="display: block; {index === 0 ? 'border-top: 1px solid var(--color-outline);' : ''}">
+              <div class="article-card__meta">
+                <time class="mono body-sm">
+                  {new Date(post.publishDate).toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                {post.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+              <h2 class="h2 article-card__title">{post.title}</h2>
+              <p class="body-md article-card__excerpt">{post.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

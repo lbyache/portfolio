@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = 'Laura Belén Yachelini — Software Developer | Systems Analyst Student',
+  type = 'website'
+} = Astro.props;
+
+const siteUrl = 'https://laurayachelini.dev';
+const canonicalUrl = Astro.url ? Astro.url.href : siteUrl;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Laura Belén Yachelini" />
+    
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="es_AR" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+    
+    <script is:inline>
+      const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only">Saltar al contenido principal</a>
+    <header>
+      <nav class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem var(--spacing-margin);">
+        <a href="/" class="mono" style="font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-lilac-dark);">
+          Laura Yachelini
+        </a>
+        <div style="display: flex; gap: 2rem; align-items: center;">
+          <a href="/#about" class="body-sm" style="color: var(--color-on-surface-variant);">Sobre mí</a>
+          <a href="/#projects" class="body-sm" style="color: var(--color-on-surface-variant);">Proyectos</a>
+          <a href="/blog" class="body-sm" style="color: var(--color-on-surface-variant);">Blog</a>
+          <a href="/#contact" class="body-sm" style="color: var(--color-on-surface-variant);">Contacto</a>
+          <button id="theme-toggle" aria-label="Cambiar tema" style="background: none; border: none; cursor: pointer; color: var(--color-on-surface-variant); font-family: var(--font-mono); font-size: 0.8125rem;">
+            <span class="theme-text">Dark</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--color-outline); margin-top: var(--spacing-section);">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem;">
+        <div>
+          <p class="h3" style="margin-bottom: 0.5rem;">Laura Belén Yachelini</p>
+          <p class="mono body-sm" style="color: var(--color-on-surface-variant);">Software Developer | Systems Analyst Student</p>
+          <p class="mono body-sm" style="color: var(--color-on-surface-variant); margin-top: 0.5rem;">Buenos Aires, Argentina</p>
+        </div>
+        <div style="display: flex; gap: 3rem;">
+          <div>
+            <p class="mono body-sm" style="color: var(--color-on-surface-variant); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Links</p>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li><a href="/#about" class="body-sm">Sobre mí</a></li>
+              <li><a href="/#projects" class="body-sm">Proyectos</a></li>
+              <li><a href="/blog" class="body-sm">Blog</a></li>
+              <li><a href="/#contact" class="body-sm">Contacto</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="mono body-sm" style="color: var(--color-on-surface-variant); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Social</p>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li><a href="https://www.linkedin.com/in/lauyache/" target="_blank" rel="noopener noreferrer" class="body-sm">LinkedIn</a></li>
+              <li><a href="https://github.com/LauYache" target="_blank" rel="noopener noreferrer" class="body-sm">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="container" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-outline);">
+        <p class="mono body-sm" style="color: var(--color-on-surface-variant);">© {new Date().getFullYear()} Laura Belén Yachelini. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script is:inline>
+      const toggle = document.getElementById('theme-toggle');
+      const themeText = toggle.querySelector('.theme-text');
+      
+      const updateThemeText = () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        themeText.textContent = current === 'dark' ? 'Light' : 'Dark';
+      };
+      updateThemeText();
+      
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeText();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  @media (max-width: 768px) {
+    header nav > div {
+      gap: 1rem !important;
+    }
+    header nav a:not(:first-child) {
+      display: none;
+    }
+    footer > div:first-child {
+      flex-direction: column !important;
+    }
+  }
+</style>

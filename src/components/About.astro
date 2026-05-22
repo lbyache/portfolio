@@ -1,0 +1,47 @@
+---
+const interests = [
+  'Backend development',
+  'Automatización',
+  'IA aplicada',
+  'Integración de sistemas',
+  'Procesos de negocio',
+  'Herramientas que resuelvan problemas reales'
+];
+---
+
+<section id="about" style="padding: var(--spacing-section) 0; border-top: 1px solid var(--color-outline);">
+  <div class="container">
+    <div class="reading-column">
+      <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+        Sobre mí
+      </p>
+      <h2 class="h1" style="margin-bottom: 2rem;">
+        Tecnología, análisis y pensamiento de negocio
+      </h2>
+      <div class="body-lg" style="color: var(--color-on-surface-variant); line-height: 1.8; margin-bottom: 1.5rem;">
+        <p style="margin-bottom: 1.5rem;">
+          Desarrolladora de software y estudiante de Analista de Sistemas con experiencia en desarrollo .NET, automatización de procesos y soluciones empresariales.
+        </p>
+        <p style="margin-bottom: 1.5rem;">
+          Actualmente trabajo desarrollando aplicaciones en C# y .NET, colaborando en implementación de funcionalidades y mejora continua de sistemas.
+        </p>
+        <p>
+          Me interesa especialmente backend development, automatización e integración de tecnología orientada a negocio.
+        </p>
+      </div>
+      <div style="margin-top: 3rem;">
+        <p class="mono body-sm" style="color: var(--color-accent-lilac-dark); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em;">
+          Me interesa especialmente
+        </p>
+        <ul style="list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+          {interests.map((item) => (
+            <li style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="width: 4px; height: 4px; background-color: var(--color-on-surface-variant);"></span>
+              <span class="body-md">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
