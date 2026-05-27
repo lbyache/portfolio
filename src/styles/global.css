@@ -12,6 +12,9 @@
   --color-accent-lilac-bg: #e9def5;
   --color-accent-lilac-text: #564f61;
   --color-accent-lilac-dark: #9b7fb8;
+  --color-accent-lilac: #b794d4;
+  --color-accent-mint: #7ec8a3;
+  --color-accent-gold: #d4a853;
   
   /* Typography */
   --font-display: 'EB Garamond', Georgia, serif;
@@ -41,6 +44,9 @@
   --color-accent-lilac-bg: rgba(196, 189, 208, 0.2);
   --color-accent-lilac-text: #c4bdd0;
   --color-accent-lilac-dark: #c4bdd0;
+  --color-accent-lilac: #c4bdd0;
+  --color-accent-mint: #7ec8a3;
+  --color-accent-gold: #d4a853;
 }
 
 * {

@@ -36,6 +36,7 @@ const canonicalUrl = Astro.url ? Astro.url.href : siteUrl;
     <meta name="twitter:description" content={description} />
     
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
     <title>{title}</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,16 +52,19 @@ const canonicalUrl = Astro.url ? Astro.url.href : siteUrl;
     <a href="#main" class="sr-only">Saltar al contenido principal</a>
     <header>
       <nav class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem var(--spacing-margin);">
-        <a href="./" class="mono" style="font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-lilac-dark);">
+        <a href="/portfolio/" class="mono" style="font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-lilac-dark);">
           Laura Yachelini
         </a>
         <div style="display: flex; gap: 2rem; align-items: center;">
-          <a href="./#about" class="body-sm" style="color: var(--color-on-surface-variant);">Sobre mí</a>
-          <a href="./#projects" class="body-sm" style="color: var(--color-on-surface-variant);">Proyectos</a>
-          <a href="./blog" class="body-sm" style="color: var(--color-on-surface-variant);">Blog</a>
-          <a href="./#contact" class="body-sm" style="color: var(--color-on-surface-variant);">Contacto</a>
-          <button id="theme-toggle" aria-label="Cambiar tema" style="background: none; border: none; cursor: pointer; color: var(--color-on-surface-variant); font-family: var(--font-mono); font-size: 0.8125rem;">
-            <span class="theme-text">Dark</span>
+          <a href="/portfolio/#about" class="body-sm" style="color: var(--color-on-surface-variant);">Sobre mí</a>
+          <a href="/portfolio/#projects" class="body-sm" style="color: var(--color-on-surface-variant);">Proyectos</a>
+          <a href="/portfolio/buencommit" class="body-sm" style="color: var(--color-on-surface-variant);">Buencommit</a>
+          <a href="/portfolio/#contact" class="body-sm" style="color: var(--color-on-surface-variant);">Contacto</a>
+          <button id="theme-toggle" aria-label="Cambiar tema" style="background: none; border: none; cursor: pointer; color: var(--color-on-surface-variant); padding: 4px; display: flex; align-items: center;">
+            <svg class="theme-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="4"/>
+              <path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.93 3.93l1.41 1.41M14.66 14.66l1.41 1.41M3.93 16.07l1.41-1.41M14.66 5.34l1.41-1.41"/>
+            </svg>
           </button>
         </div>
       </nav>
@@ -79,10 +83,10 @@ const canonicalUrl = Astro.url ? Astro.url.href : siteUrl;
           <div>
             <p class="mono body-sm" style="color: var(--color-on-surface-variant); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Links</p>
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
-              <li><a href="./#about" class="body-sm">Sobre mí</a></li>
-              <li><a href="./#projects" class="body-sm">Proyectos</a></li>
-              <li><a href="./blog" class="body-sm">Blog</a></li>
-              <li><a href="./#contact" class="body-sm">Contacto</a></li>
+              <li><a href="/portfolio/#about" class="body-sm">Sobre mí</a></li>
+              <li><a href="/portfolio/#projects" class="body-sm">Proyectos</a></li>
+              <li><a href="/portfolio/buencommit" class="body-sm">Buencommit</a></li>
+              <li><a href="/portfolio/#contact" class="body-sm">Contacto</a></li>
             </ul>
           </div>
           <div>
@@ -100,20 +104,24 @@ const canonicalUrl = Astro.url ? Astro.url.href : siteUrl;
     </footer>
     <script is:inline>
       const toggle = document.getElementById('theme-toggle');
-      const themeText = toggle.querySelector('.theme-text');
+      const icon = document.querySelector('.theme-icon');
       
-      const updateThemeText = () => {
+      const updateThemeIcon = () => {
         const current = document.documentElement.getAttribute('data-theme');
-        themeText.textContent = current === 'dark' ? 'Light' : 'Dark';
+        if (current === 'dark') {
+          icon.innerHTML = '<circle cx="10" cy="10" r="4"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.93 3.93l1.41 1.41M14.66 14.66l1.41 1.41M3.93 16.07l1.41-1.41M14.66 5.34l1.41-1.41"/>';
+        } else {
+          icon.innerHTML = '<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>';
+        }
       };
-      updateThemeText();
+      updateThemeIcon();
       
       toggle.addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
-        updateThemeText();
+        updateThemeIcon();
       });
     </script>
   </body>

@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const sections = [
+  {
+    id: 'debug-mental',
+    title: 'Debug Mental',
+    description: 'Reflexiones sobre el proceso de pensar como desarrollador. Cuando el bug no está en el código sino en cómo lo mirás.',
+    color: 'lilac'
+  },
+  {
+    id: 'commit-semanal',
+    title: 'Commit Semanal',
+    description: 'Una sección regular donde comparto qué aprendí, qué challengeé y qué me sorprendió esta semana en el mundo tech.',
+    color: 'mint'
+  },
+  {
+    id: 'para-curiosas',
+    title: 'Para Curiosas',
+    description: 'Respuestas a preguntas que me hacen seguido. Explicadas sin tecnicismos, para quien quiera entender qué hago cuando "programo".',
+    color: 'gold'
+  }
+];
+
+const allPosts = await getCollection('buencommit');
+const postsBySection = sections.reduce((acc, section) => {
+  acc[section.id] = allPosts
+    .filter(post => post.data.section === section.id)
+    .sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+  return acc;
+}, {} as Record<string, typeof allPosts>);
+---
+
+<BaseLayout title="Buencommit — Laura Yachelini" description="Debug Mental, Commit Semanal y Para Curiosas. Un espacio de reflexión sobre desarrollo y tecnología.">
+  <section style="padding: 3rem 0; min-height: 50vh; display: flex; align-items: center;">
+    <div class="container">
+      <div class="reading-column" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <p class="mono body-sm" style="color: var(--color-accent-mint); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75rem;">
+          Nuevo espacio
+        </p>
+        <h1 class="display-xl" style="margin-bottom: 1.5rem; letter-spacing: -0.02em;">
+          buencommit
+        </h1>
+        <p class="body-xl" style="color: var(--color-on-surface-variant); line-height: 1.6; margin-bottom: 4rem;">
+          Un lugar donde guardo mis reflexiones sobre desarrollo, tecnología y el día a día de construir software. Sin tutoriales, sin hype. Solo pensamiento.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 3rem 0; background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-variant) 100%);">
+    <div class="container">
+      <div class="three-columns">
+        {sections.map((section, index) => (
+          <a href={`#${section.id}`} class="section-card" style={`
+            --card-accent: ${section.color === 'lilac' ? 'var(--color-accent-lilac)' : section.color === 'mint' ? 'var(--color-accent-mint)' : 'var(--color-accent-gold)'};
+          `}>
+            <span class="section-card__index mono">{String(index + 1).padStart(2, '0')}</span>
+            <h2 class="h3 section-card__title">{section.title}</h2>
+            <p class="body-sm section-card__description">{section.description}</p>
+            <span class="section-card__arrow">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="debug-mental" style="padding: 3rem 0; border-top: 1px solid var(--color-outline);">
+    <div class="container">
+      <div class="reading-column">
+        <p class="mono body-sm" style="color: var(--color-accent-lilac); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+          Debug Mental
+        </p>
+        <h2 class="h1" style="margin-bottom: 1.5rem;">
+          Pensar antes de googlear
+        </h2>
+        <p class="body-lg" style="color: var(--color-on-surface-variant); margin-bottom: 3rem; line-height: 1.7;">
+          Cuando el bug no está en el código sino en cómo lo mirás. Reflexiones sobre el proceso mental del desarrollo.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          {postsBySection['debug-mental'].map((post) => {
+            const slug = post.id.split('/').pop();
+            return (
+            <a href={`/portfolio/buencommit/${slug}`} style="display: block; padding: 2rem; border: 1px solid var(--color-outline); border-radius: 4px; background: var(--color-surface); text-decoration: none; transition: border-color 0.2s;">
+              <p class="mono body-xs" style="color: var(--color-on-surface-variant); margin-bottom: 0.5rem;">{post.data.date.toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              <h3 class="h3" style="margin-bottom: 0.75rem; color: var(--color-on-surface);">{post.data.title}</h3>
+              <p class="body-md" style="color: var(--color-on-surface-variant); line-height: 1.7;">{post.data.description}</p>
+            </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="commit-semanal" style="padding: 3rem 0; border-top: 1px solid var(--color-outline); background: var(--color-surface);">
+    <div class="container">
+      <div class="reading-column">
+        <p class="mono body-sm" style="color: var(--color-accent-mint); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+          Commit Semanal
+        </p>
+        <h2 class="h1" style="margin-bottom: 1.5rem;">
+          Lo que me dejó la semana
+        </h2>
+        <p class="body-lg" style="color: var(--color-on-surface-variant); margin-bottom: 3rem; line-height: 1.7;">
+          Cada semana, un pequeño snapshot de qué aprendí, qué me desafió y qué me sorprendió. Sin filtro, sin agenda.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          {postsBySection['commit-semanal'].map((post) => {
+            const slug = post.id.split('/').pop();
+            return (
+            <a href={`/portfolio/buencommit/${slug}`} style="display: block; padding: 2rem; border-left: 3px solid var(--color-accent-mint); background: var(--color-surface); text-decoration: none; transition: border-color 0.2s;">
+              <p class="mono body-xs" style="color: var(--color-on-surface-variant); margin-bottom: 0.5rem;">{post.data.date.toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              <h3 class="h3" style="margin-bottom: 0.75rem; color: var(--color-on-surface);">{post.data.title}</h3>
+              <p class="body-md" style="color: var(--color-on-surface-variant); line-height: 1.7;">{post.data.description}</p>
+              {post.data.tags && (
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  {post.data.tags.map((tag) => (
+                    <span style="padding: 0.25rem 0.75rem; background: var(--color-surface-variant); border-radius: 2px; font-size: 0.75rem; font-family: var(--font-mono);">#{tag}</span>
+                  ))}
+                </div>
+              )}
+            </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-curiosas" style="padding: 3rem 0; border-top: 1px solid var(--color-outline);">
+    <div class="container">
+      <div class="reading-column">
+        <p class="mono body-sm" style="color: var(--color-accent-gold); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+          Para Curiosas
+        </p>
+        <h2 class="h1" style="margin-bottom: 1.5rem;">
+          Preguntas que me hacen seguido
+        </h2>
+        <p class="body-lg" style="color: var(--color-on-surface-variant); margin-bottom: 3rem; line-height: 1.7;">
+          Explicadas sin tecnicismos, para quien quiera entender qué hago cuando "programo". Porque todas deberíamos poder explicar nuestro trabajo.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          {postsBySection['para-curiosas'].map((post) => {
+            const slug = post.id.split('/').pop();
+            return (
+            <a href={`/portfolio/buencommit/${slug}`} style="display: block; border: 1px solid var(--color-outline); border-radius: 4px; text-decoration: none; overflow: hidden;">
+              <summary style="padding: 1.5rem; cursor: pointer; font-weight: 500; background: var(--color-surface); list-style: none;">
+                {post.data.title}
+              </summary>
+              <div style="padding: 1.5rem; border-top: 1px solid var(--color-outline); background: var(--color-surface-variant);">
+                <p class="body-md" style="color: var(--color-on-surface-variant); line-height: 1.7;">
+                  {post.data.description}
+                </p>
+              </div>
+            </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .section-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border: 1px solid var(--color-outline);
+    border-radius: 4px;
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--card-accent);
+  }
+
+  .section-card:hover {
+    border-color: var(--card-accent);
+    transform: translateY(-2px);
+  }
+
+  .section-card__index {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--card-accent);
+    opacity: 0.5;
+  }
+
+  .section-card__title {
+    margin-bottom: 0.75rem;
+    color: var(--color-on-surface);
+  }
+
+  .section-card__description {
+    color: var(--color-on-surface-variant);
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+
+  .section-card__arrow {
+    margin-top: 1.5rem;
+    color: var(--card-accent);
+    font-family: var(--font-mono);
+    transition: transform 0.2s ease;
+  }
+
+  .section-card:hover .section-card__arrow {
+    transform: translateX(4px);
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .three-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .reading-column {
+      max-width: 100% !important;
+    }
+  }
+</style>

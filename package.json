@@ -7,7 +7,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "new:article": "node scripts/new-article.mjs"
   },
   "dependencies": {
     "astro": "^5.1.0"
