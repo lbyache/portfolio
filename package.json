@@ -11,7 +11,7 @@
     "new:article": "node scripts/new-article.mjs"
   },
   "dependencies": {
-    "astro": "^5.1.0"
+    "astro": "^6.1.10"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild", "sharp"]
