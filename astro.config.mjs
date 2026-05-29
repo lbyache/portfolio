@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://yachela.github.io',
+  site: 'https://LauYache.github.io',
   base: '/portfolio',
   output: 'static',
   markdown: {
