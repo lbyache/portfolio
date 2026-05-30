@@ -39,7 +39,7 @@ const principles = [
     
     <div style="margin-top: 2rem;">
       {principles.map((principle, index) => (
-        <div style="padding: 2rem 0; border-bottom: 1px solid var(--color-outline); {index === 0 ? 'border-top: 1px solid var(--color-outline);' : ''}">
+        <div style={`padding: 2rem 0; border-bottom: 1px solid var(--color-outline); ${index === 0 ? 'border-top: 1px solid var(--color-outline);' : ''}`}>
           <h3 class="h3" style="margin-bottom: 0.5rem;">{principle.title}</h3>
           <p class="body-md" style="color: var(--color-on-surface-variant); max-width: 560px; line-height: 1.7;">
             {principle.description}
